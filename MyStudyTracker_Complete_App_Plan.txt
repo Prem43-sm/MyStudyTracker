@@ -1,0 +1,1039 @@
+MyStudyTracker — Complete Android App Product & Development Plan
+
+1. PRODUCT VISION
+
+App Name: MyStudyTracker
+
+MyStudyTracker is a fully offline Android personal productivity tracker
+inspired by a handwritten monthly habit worksheet.
+
+Core idea: - The user creates their own trackable items: tasks,
+subjects, habits, work items, routines, goals, etc. - The app
+automatically creates a monthly worksheet/grid for those items. - Each
+day can be marked with an easy, fast input method. - The user can
+separately record their daily mood. - A dashboard converts the monthly
+worksheet data into useful graphs, statistics, streaks, and progress
+insights. - Everything works offline and the user’s data stays on the
+device unless the user explicitly chooses an export/backup feature.
+
+Primary design principle: “Paper-like simplicity + modern digital
+convenience.”
+
+The app should not force a fixed habit list. The user owns the structure
+of their tracker.
+
+2. TARGET USER EXPERIENCE
+
+The user should be able to:
+
+1.  Open the app.
+
+2.  See today’s progress immediately.
+
+3.  Complete/update items with as few taps as possible.
+
+4.  Open the Monthly Worksheet and see the entire month like the
+    notebook example.
+
+5.  Record mood in seconds.
+
+6.  Open Dashboard and understand progress without manually calculating
+    anything.
+
+7.  Create a new month automatically without rebuilding the worksheet.
+
+8.  Use the app completely without an internet connection.
+
+9.  CORE FEATURES
+
+3.1 CUSTOM TRACKING ITEMS
+
+Users can create unlimited logical tracking items within practical
+device limits.
+
+Item types: - Task - Habit - Subject - Work - Exercise - Study topic -
+Personal goal - Custom
+
+Each item should support: - Name - Short description (optional) - Icon
+(optional) - Category (optional) - Color/accent (optional) - Target
+type - Daily target (optional) - Weekly target (optional) - Monthly
+target (optional) - Active/inactive status - Start date - End date
+(optional) - Sort/order position
+
+Example: “Study Java” “Workout 30 min” “Read 20 pages” “Project Work”
+“DSA Practice” “Drink Water” “Assignment”
+
+3.2 FLEXIBLE TRACKING VALUES
+
+Do not restrict every item to simple Yes/No.
+
+Supported input modes:
+
+A. Checkbox - Done / Not Done
+
+B. Quantity - Example: 3 hours - Example: 25 pages - Example: 5 problems
+
+C. Duration - Example: 90 minutes
+
+D. Rating - Example: 1–5
+
+E. Percentage - Example: 80%
+
+F. Note - Short optional text
+
+G. Combined - Example: Completed + quantity + note
+
+The user chooses the input mode when creating an item.
+
+3.3 MONTHLY WORKSHEET
+
+Main screen inspired by the uploaded handwritten tracker.
+
+Layout: - Month name - Year - User’s tracking items on the left - Days
+of the month across the top - Daily cells - Automatic monthly totals -
+Completion percentage - Optional target indicator
+
+Example:
+
+                    1  2  3  4  5  6  7 ...
+
+Study Java ✓ ✓ ✕ ✓ ✓ ✓ - Workout ✓ ✕ ✓ ✓ ✕ ✓ - Project Work 2h 1h 0h 3h
+2h 4h 1h
+
+The worksheet must automatically support: - 28 days - 29 days - 30
+days - 31 days
+
+No manual table creation.
+
+3.4 BETTER INPUT METHOD
+
+The input experience must be significantly easier than manually writing
+in a notebook.
+
+Recommended interaction:
+
+Single tap: - Toggle Done / Not Done.
+
+Long press: - Open detailed input.
+
+Swipe: - Move between days.
+
+Tap a quantity cell: - Open a compact numeric input.
+
+Quick Add: - Floating “+” button for rapid entry.
+
+Quick Complete: - Today screen shows large one-tap completion controls.
+
+Bottom sheet: - Date - Item - Status - Quantity - Duration - Note - Save
+
+Important: The user should never need to navigate through many screens
+just to mark one task.
+
+3.5 TODAY SCREEN
+
+Default home screen.
+
+Show: - Today’s date - Greeting - Completion percentage - Today’s
+tracking items - Quick completion buttons - Study time - Mood - Daily
+score - Current streak - Remaining items
+
+Example:
+
+TODAY 26 November
+
+Progress: 72%
+
+✓ Study ✓ Workout ○ Project ✓ Reading
+
+Mood: Happy Study: 4h 20m Streak: 8 days
+
+3.6 MOOD TRACKING
+
+Inspired by the mood graph in the notebook.
+
+Default moods: - Happy - Normal - Stressed - Sad - Angry - Excited -
+Tired - Relaxed
+
+Allow custom moods.
+
+Mood input: - One-tap mood selection. - Optional intensity: 1–5. -
+Optional note. - Optional multiple mood tags if enabled.
+
+Mood history: - Daily - Weekly - Monthly
+
+Mood graph: - X-axis = days - Y-axis = mood score/intensity
+
+The user should be able to see patterns between mood and productivity.
+
+3.7 MONTHLY MOOD GRAPH
+
+Provide a clean line graph similar to the notebook.
+
+Example concept:
+
+Mood 5 | ● 4 | ● ● ● 3 | ● ● ● 2 | ● 1 | ● +——————– 1 2 3 4 5 … 30
+
+Use real stored data only.
+
+Do not force a numeric mood score if the user only wants categorical
+mood tracking. For categorical moods, use a configurable mapping for
+graph display.
+
+3.8 STUDY TRACKING
+
+Study-specific features should be optional rather than mandatory.
+
+If an item is a Study/Subject item, support: - Study duration - Topic -
+Pages - Questions solved - Session count - Notes - Target hours
+
+Example: Java = 2h 30m DSA = 1h 20m DBMS = 45m
+
+Dashboard can show: - Total study hours - Subject-wise study time -
+Average daily study - Best study day - Study streak
+
+4. DASHBOARD
+
+Dashboard = visual summary of the data already entered.
+
+Top KPI cards: - Monthly completion - Current streak - Best streak -
+Total completed - Total study time - Average mood
+
+Charts:
+
+1.  Daily Completion Line Chart
+
+-   Shows productivity trend across the month.
+
+2.  Habit/Task Completion Bar Chart
+
+-   Compare custom tracking items.
+
+3.  Study Time Bar Chart
+
+-   Subject-wise study duration.
+
+4.  Mood Trend Line Chart
+
+-   Shows mood over time.
+
+5.  Completion Heatmap
+
+-   GitHub-style calendar heatmap.
+
+6.  Weekly Performance Chart
+
+-   Compare Week 1, Week 2, Week 3, Week 4, Week 5.
+
+7.  Goal Progress
+
+-   Target vs achieved.
+
+8.  Streak Visualization
+
+-   Current and longest streak.
+
+Dashboard filters: - Today - This week - This month - Custom date
+range - Category - Item - Subject
+
+5. DASHBOARD INSIGHTS
+
+Generate simple offline insights from local data.
+
+Examples: - “You completed 84% of your tasks this month.” - “Your
+longest streak is 12 days.” - “Your most productive day was Tuesday.” -
+“You studied 31h 20m this month.” - “Your average mood was 4/5.” - “You
+completed more tasks on days with 7+ hours of sleep.”
+
+Only show insights when the required data exists.
+
+No AI or internet connection is required for basic insights.
+
+6. LIGHT THEME
+
+Design goals: - Clean - Calm - Paper-inspired - High readability -
+Minimal visual noise
+
+Suggested visual direction: - Warm/off-white background - White cards -
+Dark readable text - Soft borders - Rounded corners - Subtle shadows -
+Notebook/grid inspiration without looking old-fashioned
+
+Important: Do not use excessive colors.
+
+7. DARK THEME
+
+Design goals: - OLED-friendly - Low brightness - Comfortable for night
+use - Same information architecture as Light Mode
+
+Use: - Near-black/dark background - Dark cards - High-contrast text -
+Muted secondary text - Carefully selected accent colors
+
+Theme modes: - Light - Dark - System Default
+
+8. MONTHLY WORKSHEET UI
+
+Screen structure:
+
+Top: [<] November 2026 [>] Monthly Summary
+
+Main worksheet: - Sticky item-name column - Horizontally scrollable
+dates - Vertically scrollable items - Sticky date header if practical -
+Today highlighted - Completed cells visually distinct - Missed cells
+visually distinct - Future dates visually muted
+
+Cell interaction: - Tap = quick status change - Long press = edit
+detailed value - Swipe horizontally = navigate dates - Double tap =
+quick complete if appropriate
+
+For large item lists: - Freeze first column - Efficient rendering - Lazy
+rendering / virtualization
+
+9. CALENDAR VIEW
+
+Alternative monthly view.
+
+Each date displays: - Completion % - Mood - Study time - Daily score
+
+Calendar colors should be configurable and accessible.
+
+Tap date: Open Daily Details.
+
+10. DAILY DETAILS
+
+Show: - Date - All tracked items - Completion status - Quantities -
+Duration - Notes - Mood - Mood intensity - Study summary
+
+Actions: - Edit - Mark all complete - Clear day - Copy previous day -
+Duplicate selected values
+
+11. QUICK INPUT SYSTEM
+
+Primary objective: Minimum effort for maximum tracking.
+
+Recommended components:
+
+Quick Complete: - One tap
+
+Quick Quantity: - Numeric keypad
+
+Quick Duration: - Preset buttons: 15m 30m 45m 1h 1h 30m Custom
+
+Quick Mood: - Emoji/icon cards
+
+Quick Note: - Optional small text field
+
+Quick Repeat: - “Same as yesterday”
+
+Quick Add: - Add a new item directly from Today screen.
+
+12. DATA MODEL / DATABASE
+
+Recommended local database: SQLite.
+
+Android implementation: - Room persistence layer over SQLite.
+
+Core tables:
+
+users
+
+id name created_at settings_id
+
+tracking_items
+
+id name description type category_id input_type target_value target_unit
+icon accent sort_order active start_date end_date created_at updated_at
+
+categories
+
+id name icon sort_order created_at
+
+daily_entries
+
+id tracking_item_id entry_date status numeric_value duration_minutes
+rating note created_at updated_at
+
+mood_entries
+
+id entry_date mood_id intensity note created_at updated_at
+
+moods
+
+id name emoji score sort_order active
+
+study_sessions
+
+id tracking_item_id session_date duration_minutes topic pages questions
+note created_at
+
+goals
+
+id tracking_item_id period_type target_value target_unit start_date
+end_date active
+
+settings
+
+id theme first_day_of_week date_format time_format default_month_view
+notifications_enabled haptic_enabled sound_enabled created_at updated_at
+
+app_metadata
+
+key value
+
+13. DATABASE RULES
+
+-   Use primary keys.
+-   Use foreign keys.
+-   Use indexes on date columns.
+-   Use indexes on tracking_item_id.
+-   Use composite indexes for frequent queries.
+-   Store dates consistently.
+-   Store duration as integer minutes.
+-   Avoid storing calculated dashboard statistics unless needed.
+-   Calculate statistics from source records.
+-   Use transactions for multi-record updates.
+-   Use migrations for schema changes.
+-   Enable database integrity checks in debug/test builds.
+
+14. DATABASE INDEXING
+
+Important indexes:
+
+daily_entries: - index(entry_date) - index(tracking_item_id) -
+unique/index(tracking_item_id, entry_date)
+
+mood_entries: - unique/index(entry_date)
+
+study_sessions: - index(session_date) - index(tracking_item_id)
+
+This keeps monthly and dashboard queries fast.
+
+15. MINIMUM MEMORY / PERFORMANCE TARGET
+
+The application should be designed for low RAM usage.
+
+Principles: - Offline-first. - No unnecessary background services. - No
+permanent foreground service. - No embedded web browser. - No heavy AI
+model. - No cloud SDK unless optional. - No large image assets. - Vector
+icons instead of large PNG assets. - Lazy list/grid rendering. -
+Paginate historical data when necessary. - Load only the selected month
+into memory. - Release unused screens/resources. - Keep database queries
+targeted. - Avoid storing duplicate calculated data.
+
+Target: - App should remain responsive on low-end Android phones. -
+Normal tracking should use a small memory footprint. - Dashboard charts
+should query only the required date range. - Large historical datasets
+should not be loaded all at once.
+
+16. STORAGE TARGET
+
+App installation: - Keep application package reasonably small.
+
+User data: - Mostly text + integers + timestamps. - Avoid storing photos
+by default. - Database should remain small for normal years of tracking.
+
+Optional exports may be larger but should not affect normal app
+operation.
+
+17. OFFLINE ARCHITECTURE
+
+Architecture:
+
+UI | ViewModel | Repository | Room | SQLite | Android Storage
+
+No internet is required for: - Creating items - Editing items -
+Tracking - Mood - Study tracking - Graphs - Dashboard - Streak
+calculations - Reports - Search
+
+18. BACKUP / EXPORT
+
+Offline-first does not mean data must be trapped on one device.
+
+Optional features:
+
+A. Local backup - Export database/data package to device storage.
+
+B. JSON export - Human-readable structured backup.
+
+C. CSV export - Useful for Excel.
+
+D. PDF monthly report - Worksheet + graphs + summary.
+
+E. Import - Restore a previous backup.
+
+Cloud sync should be an optional future feature, not required for MVP.
+
+19. NOTIFICATIONS
+
+Optional local notifications:
+
+-   Morning reminder
+-   Specific item reminder
+-   Study reminder
+-   End-of-day reminder
+-   Streak reminder
+-   Weekly review reminder
+
+All notifications must be scheduled locally.
+
+User can disable them.
+
+20. SEARCH
+
+Search across: - Items - Categories - Notes - Subjects - Dates
+
+Example: Search “Java” -> all Java tracking records.
+
+21. STREAK LOGIC
+
+Define streak behavior clearly.
+
+For checkbox item: - Completed day = status Done.
+
+For quantity item: - Completed day = actual value >= target.
+
+For duration: - Completed day = actual duration >= target.
+
+For rating: - Completion depends on configured target.
+
+Handle: - Missing days - Future days - Inactive items - Start/end dates
+
+Do not count future days as failures.
+
+22. DAILY SCORE
+
+Optional score:
+
+Daily score can combine: - Task completion - Study progress - Mood -
+Goals
+
+Example configurable weighting:
+
+Task completion = 50% Study target = 30% Mood = 20%
+
+Important: The weighting must be configurable or disabled.
+
+Do not make the user feel that mood is a “performance grade” unless they
+explicitly enable such scoring.
+
+23. ACCESSIBILITY
+
+Support: - Large text - Screen reader labels - Touch targets at least
+comfortable size - High contrast - Reduced motion - Color-independent
+status indicators - Clear icons + text - Haptic feedback toggle - Dark
+mode
+
+Never rely only on red/green to indicate status.
+
+24. UI NAVIGATION
+
+Recommended bottom navigation:
+
+[Today] [Worksheet] [Dashboard] Calendar Settings
+
+Floating + button: - Add item - Add entry - Add mood
+
+Today: Fast daily interaction.
+
+Worksheet: Monthly notebook-style tracking.
+
+Dashboard: Graphs and statistics.
+
+Calendar: Date-oriented overview.
+
+Settings: App customization and data management.
+
+25. SETTINGS
+
+Sections:
+
+Appearance - Light - Dark - System - Accent - Compact/comfortable
+density
+
+Tracking - Default input type - First day of week - Auto-save - Haptic
+feedback
+
+Notifications - Enable/disable - Reminder times
+
+Data - Backup - Restore - Export JSON - Export CSV - Export PDF - Clear
+data
+
+Security - App lock - Biometric lock
+
+About - Version - Privacy - Open-source licenses if applicable
+
+26. MONTH CREATION LOGIC
+
+The app must NOT physically create a separate database table for every
+month.
+
+Instead: - Store entries with dates. - Query the selected month. -
+Generate the worksheet dynamically.
+
+Benefits: - Smaller database - Easier migrations - Better scalability -
+Less duplicated data
+
+27. DATA CALCULATION LAYER
+
+Create reusable calculation functions for:
+
+-   Daily completion
+-   Monthly completion
+-   Weekly completion
+-   Streak
+-   Longest streak
+-   Goal progress
+-   Study total
+-   Study average
+-   Mood average
+-   Mood distribution
+-   Productivity trend
+
+These functions must be unit-tested independently.
+
+28. GRAPH PERFORMANCE
+
+Graphs should: - Query only visible date ranges. - Avoid unnecessary
+animation. - Use simplified datasets for very long ranges. - Render
+asynchronously where appropriate. - Avoid rebuilding the entire
+dashboard when one value changes. - Use stable state and cached derived
+values where beneficial.
+
+29. RECOMMENDED ANDROID STACK
+
+Preferred native Android approach:
+
+Language: - Kotlin
+
+UI: - Jetpack Compose
+
+Architecture: - MVVM / Clean-ish modular architecture
+
+Database: - Room + SQLite
+
+Dependency injection: - Manual DI for a small app, or Hilt if project
+complexity justifies it.
+
+Navigation: - Jetpack Navigation Compose
+
+Charts: - Lightweight charting solution compatible with Compose, or a
+small custom chart layer.
+
+Background: - WorkManager only when background work is genuinely
+required.
+
+Notifications: - Android notification APIs.
+
+Backup: - Android Storage Access Framework.
+
+The architecture should avoid unnecessary third-party dependencies.
+
+30. PROJECT STRUCTURE
+
+Recommended:
+
+app/ data/ local/ database/ dao/ entity/ repository/
+
+domain/ model/ usecase/
+
+ui/ today/ worksheet/ dashboard/ calendar/ settings/ components/ theme/
+
+navigation/
+
+util/
+
+tests/
+
+31. TESTING STRATEGY
+
+Testing must be part of development from the beginning.
+
+A. UNIT TESTS
+
+Test: - Completion percentage - Streak calculations - Longest streak -
+Goal calculations - Study totals - Average study time - Mood score -
+Monthly date generation - Leap year handling - 28/29/30/31 day months -
+Future date handling - Start/end date handling - Inactive items - Empty
+data - Duplicate entries - Quantity targets - Duration targets
+
+B. DATABASE TESTS
+
+Test: - Insert item - Update item - Delete item - Insert daily entry -
+Update daily entry - Delete daily entry - Query monthly entries - Query
+dashboard range - Foreign key behavior - Migration - Duplicate
+prevention - Database recreation
+
+C. UI TESTS
+
+Test: - App launch - Add item - Edit item - Delete item - Complete
+item - Undo completion - Add quantity - Add duration - Add mood - Edit
+mood - Open monthly worksheet - Change month - Open dashboard - Change
+theme - Export data - Import data
+
+D. INTEGRATION TESTS
+
+Test complete flows:
+
+Flow 1: Create item -> mark complete -> close app -> reopen -> data
+remains.
+
+Flow 2: Create quantity target -> enter value -> dashboard updates.
+
+Flow 3: Create study item -> record study session -> monthly total
+updates.
+
+Flow 4: Record mood -> reopen app -> mood remains -> graph updates.
+
+Flow 5: Export -> clear test data -> import -> data restored.
+
+E. ROTATION / LIFECYCLE TESTS
+
+Test: - Screen rotation if supported - Background/foreground - App
+process recreation - Navigation back/forward - Low-memory process
+recreation
+
+F. OFFLINE TESTS
+
+Disable internet completely.
+
+Verify: - App launches. - Tracking works. - Database works. - Dashboard
+works. - Charts work. - Mood works. - Study tracking works. -
+Notifications that were locally scheduled continue according to Android
+behavior. - No feature silently requires internet.
+
+G. DARK/LIGHT TESTS
+
+Test every major screen in: - Light - Dark - System
+
+Check: - Text contrast - Icons - Charts - Worksheet cells - Dialogs -
+Bottom sheets - Error states
+
+H. ACCESSIBILITY TESTS
+
+Test: - Large font - TalkBack - Touch target size - High contrast -
+Color-independent status - Reduced motion
+
+I. PERFORMANCE TESTS
+
+Measure: - Cold start - Screen navigation - Monthly worksheet loading -
+Dashboard loading - Database query time - Scroll performance - Memory
+usage - Battery impact
+
+Test with: - 100 items - 500 items - 1,000 items - Multiple years of
+daily records
+
+The normal user experience must remain responsive.
+
+J. STRESS TESTS
+
+Generate large test datasets.
+
+Example: - 100 tracking items - 3 years of daily entries - Multiple
+study sessions per day - Mood entry every day
+
+Verify: - No crashes - No corrupted database - Acceptable query
+performance - Acceptable memory use
+
+32. ERROR HANDLING
+
+User-friendly errors for: - Invalid quantity - Invalid duration - Empty
+item name - Duplicate item - Failed import - Invalid backup file -
+Database migration error - Storage unavailable
+
+Never show raw stack traces to normal users.
+
+33. DATA SAFETY
+
+-   Use Room transactions.
+-   Validate all user inputs.
+-   Never silently delete data.
+-   Confirm destructive actions.
+-   Provide backup before major destructive operations.
+-   Use atomic file writes for exports.
+-   Validate imported files before replacing data.
+
+34. PRIVACY
+
+Core app should collect no server-side user data.
+
+No account should be required.
+
+No internet permission should be necessary for the core offline tracker.
+
+If future online features are added: - Clearly separate online features
+from offline features. - Ask user consent. - Document what data is
+synchronized.
+
+35. MVP SCOPE
+
+Version 1.0 should contain:
+
+1.  Custom tracking items
+
+2.  Checkbox tracking
+
+3.  Quantity tracking
+
+4.  Duration tracking
+
+5.  Monthly worksheet
+
+6.  Today screen
+
+7.  Mood tracking
+
+8.  Mood graph
+
+9.  Study tracking
+
+10. Dashboard
+
+11. Streaks
+
+12. Light theme
+
+13. Dark theme
+
+14. Room database
+
+15. Fully offline operation
+
+16. Local reminders
+
+17. JSON/CSV backup/export
+
+18. Basic tests
+
+19. VERSION 1.1
+
+    Add:
+
+-   PDF monthly reports
+-   Calendar heatmap
+-   More graph types
+-   Custom mood categories
+-   Better goal system
+-   App lock
+-   Data import
+-   Advanced filtering
+
+37. VERSION 2.0
+
+Possible future features: - Optional Google Drive backup - Optional
+cross-device sync - Cloud account - Shared goals - Advanced analytics -
+Widgets - Wear OS support - Smart reminders - Optional AI insights
+
+These must not compromise the offline-first philosophy.
+
+38. UI DESIGN SYSTEM
+
+Use a consistent design system.
+
+Components: - App bar - Bottom navigation - Cards - Chips - Segmented
+controls - Bottom sheets - Dialogs - Floating action button - Progress
+indicators - Worksheet cells - Graph cards - Empty states - Confirmation
+dialogs
+
+Spacing: - Use a consistent spacing scale.
+
+Typography: - Large title - Section title - Body - Caption
+
+Shape: - Consistent rounded corners.
+
+Motion: - Short and purposeful. - Disable/reduce when requested.
+
+39. EMPTY STATES
+
+Examples:
+
+No items: “Create your first tracker.”
+
+No data today: “Nothing tracked yet.”
+
+No mood: “How are you feeling today?”
+
+No study: “No study sessions recorded today.”
+
+No dashboard history: “Start tracking to see your progress.”
+
+40. FIRST-RUN EXPERIENCE
+
+First launch:
+
+Step 1: Welcome to MyStudyTracker.
+
+Step 2: “What do you want to track?”
+
+Step 3: Create first item.
+
+Step 4: Choose input type.
+
+Step 5: Set optional target.
+
+Step 6: Choose theme.
+
+Step 7: Start tracking.
+
+Do not force account creation.
+
+41. MONTHLY WORKSHEET VISUAL QUALITY
+
+The worksheet should capture the useful feeling of the handwritten
+reference without literally copying it.
+
+Use: - Clean grid - Soft cell borders - Strong date header - Compact
+cells - Clear checkmarks - Subtle completed state - Highlight today -
+Monthly summary header - Smooth horizontal scrolling - Optional
+notebook-inspired background/details
+
+Avoid: - Excessive decoration - Difficult handwriting-style fonts - Tiny
+unreadable text - Overloaded colors
+
+42. DASHBOARD VISUAL QUALITY
+
+Dashboard should feel modern and professional.
+
+Structure:
+
+Monthly Summary
+
+Completion: 82% Study: 34h 20m Streak: 12 days Mood: 4.1/5
+
+Performance
+
+[Daily completion graph]
+
+Tracking Items
+
+[Completion comparison graph]
+
+Study
+
+[Subject hours graph]
+
+Mood
+
+[Mood trend graph]
+
+Calendar
+
+[Activity heatmap]
+
+Insights
+
+[Short offline-generated observations]
+
+43. DATA FLOW
+
+User Action | v Compose UI | v ViewModel | v Use Case | v Repository | v
+Room DAO | v SQLite | v Stored Data | +—-> Dashboard calculations | +—->
+Worksheet | +—-> Mood graph | +—-> Streak calculations | +—-> Reports
+
+44. SECURITY / ROBUSTNESS
+
+-   Validate database input.
+-   Validate imported data.
+-   Use safe file handling.
+-   Do not log private notes in production.
+-   Do not expose database contents in debug logs for release builds.
+-   Clear sensitive temporary files after use.
+
+45. RELEASE QUALITY CHECKLIST
+
+Before release:
+
+[ ] App works without internet. [ ] Database migration tested. [ ]
+Backup tested. [ ] Restore tested. [ ] Monthly worksheet tested for
+every month length. [ ] Leap year tested. [ ] Dark mode tested. [ ]
+Light mode tested. [ ] Large font tested. [ ] Empty states tested. [ ]
+Error states tested. [ ] Streak logic tested. [ ] Dashboard calculations
+verified. [ ] No unnecessary permissions. [ ] No crashes during normal
+use. [ ] App survives process recreation. [ ] Performance tested with
+large data. [ ] Export tested. [ ] Import tested. [ ] Accessibility
+tested. [ ] Release build tested on physical Android device.
+
+46. ACCEPTANCE CRITERIA
+
+The app is considered MVP-complete when:
+
+1.  A user can create their own tracking items.
+
+2.  A user can track those items daily.
+
+3.  The app automatically creates a monthly worksheet.
+
+4.  The user can enter data quickly.
+
+5.  The user can record mood daily.
+
+6.  Mood can be visualized over the month.
+
+7.  Study time can be recorded and summarized.
+
+8.  Dashboard graphs reflect actual stored data.
+
+9.  Streaks and completion percentages are correct.
+
+10. Data remains after app restart.
+
+11. Core features work without internet.
+
+12. Light and dark themes work correctly.
+
+13. Database handles long-term tracking.
+
+14. Automated tests cover core calculations and database behavior.
+
+15. The app remains responsive with a large history.
+
+16. PRODUCT DIFFERENTIATOR
+
+    MyStudyTracker should not feel like a generic habit tracker.
+
+Its unique identity is:
+
+“Your handwritten monthly tracker, rebuilt as a fast offline digital
+worksheet.”
+
+The monthly worksheet is the heart of the app.
+
+The dashboard is the analysis layer.
+
+The Today screen is the fast input layer.
+
+The database is the permanent personal history.
+
+The entire experience should be: Simple -> Fast -> Offline -> Personal
+-> Visual.
+
+48. DEVELOPMENT PRIORITY
+
+Phase 1: - Project setup - Theme - Navigation - Room database - Tracking
+item CRUD
+
+Phase 2: - Today screen - Quick input - Daily entries
+
+Phase 3: - Monthly worksheet - Month navigation - Efficient grid
+
+Phase 4: - Mood tracking - Study tracking
+
+Phase 5: - Dashboard - Graphs - Streaks - Insights
+
+Phase 6: - Backup/export - Notifications - Accessibility
+
+Phase 7: - Full automated testing - Performance testing - Release QA
+
+49. FINAL PRODUCT REQUIREMENT
+
+Build MyStudyTracker as a polished native Android application.
+
+It must prioritize: - Fully offline operation - Fast input -
+User-defined tracking - Monthly worksheet experience - Mood tracking -
+Study tracking - Useful dashboard graphs - Minimal memory/storage
+overhead - Reliable local database - Light and dark themes -
+Accessibility - Strong automated testing - Long-term data reliability
+
+Do not build unnecessary online infrastructure for the core product.
+
+The app should be usable by a student, employee, freelancer, researcher,
+or anyone who wants a personal monthly tracking worksheet.
+
+END OF PLAN
