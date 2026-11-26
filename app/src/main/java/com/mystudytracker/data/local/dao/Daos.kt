@@ -8,9 +8,9 @@ import kotlinx.coroutines.flow.Flow
 interface TrackingItemDao {
     @Query("SELECT * FROM tracking_items WHERE active = 1 ORDER BY id")
     fun observeActive(): Flow<List<TrackingItem>>
-    @Insert fun insert(item: TrackingItem): Long
-    @Update fun update(item: TrackingItem)
-    @Delete fun delete(item: TrackingItem)
+    @Insert suspend fun insert(item: TrackingItem): Long
+    @Update suspend fun update(item: TrackingItem)
+    @Delete suspend fun delete(item: TrackingItem)
 }
 
 @Dao
